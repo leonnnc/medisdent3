@@ -97,11 +97,13 @@ class AdminManager {
   }
 
   bindAdminButtons() {
-    const btnNav = document.getElementById('cpanelNavBtn');
-    const btnFooter = document.getElementById('cpanelFooterBtn');
-
-    if (btnNav) btnNav.addEventListener('click', () => this.openCPanelModal());
-    if (btnFooter) btnFooter.addEventListener('click', () => this.openCPanelModal());
+    // CPanel is hidden from public. Access via secret keyboard shortcut: Ctrl+Shift+A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+        e.preventDefault();
+        this.openCPanelModal();
+      }
+    });
   }
 
   applyConfigToDOM() {

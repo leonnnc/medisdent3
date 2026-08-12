@@ -96,14 +96,40 @@ class AdminManager {
     });
   }
 
-  bindAdminButtons() {
-    // CPanel is hidden from public. Access via secret keyboard shortcut: Ctrl+Shift+A
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+  getShortcut() {
+    const saved = localStorage.getItem('medisdent_shortcut');
+    if (saved) {
+      try { return JSON.parse(saved); } catch(e) {}
+    }
+    return { ctrl: true, shift: true, key: 'A' };
+  }
+
+  saveShortcut(shortcut) {
+    localStorage.setItem('medisdent_shortcut', JSON.stringify(shortcut));
+    this.rebindShortcut(shortcut);
+  }
+
+  rebindShortcut(shortcut) {
+    if (this._shortcutHandler) {
+      document.removeEventListener('keydown', this._shortcutHandler);
+    }
+    this._shortcutHandler = (e) => {
+      const keyMatch = e.key.toUpperCase() === shortcut.key.toUpperCase();
+      const ctrlMatch = shortcut.ctrl ? e.ctrlKey : !e.ctrlKey;
+      const shiftMatch = shortcut.shift ? e.shiftKey : !e.shiftKey;
+      const altMatch = shortcut.alt ? e.altKey : !e.altKey;
+      if (keyMatch && ctrlMatch && shiftMatch && altMatch) {
         e.preventDefault();
         this.openCPanelModal();
       }
-    });
+    };
+    document.addEventListener('keydown', this._shortcutHandler);
+  }
+
+  bindAdminButtons() {
+    // CPanel is hidden from public. Access via secret keyboard shortcut (configurable in CPanel).
+    const shortcut = this.getShortcut();
+    this.rebindShortcut(shortcut);
   }
 
   applyConfigToDOM() {
@@ -217,6 +243,7 @@ class AdminManager {
               <button class="cpanel-tab" data-tab="tab-carrusel"><i class="ri-slideshow-3-line"></i> Carrusel Hero</button>
               <button class="cpanel-tab" data-tab="tab-servicios"><i class="ri-stethoscope-line"></i> Servicios</button>
               <button class="cpanel-tab" data-tab="tab-doctores"><i class="ri-team-line"></i> Médicos Staff</button>
+              <button class="cpanel-tab" data-tab="tab-acceso"><i class="ri-lock-password-line"></i> Acceso Admin</button>
             </div>
 
             <form id="cpanelForm" class="cpanel-form-container">
@@ -360,6 +387,50 @@ class AdminManager {
                 `).join('')}
               </div>
 
+              <!-- TAB 6: ACCESO ADMIN - ATAJO DE TECLADO -->
+              <div class="cpanel-tab-content" id="tab-acceso">
+                ${(() => { const sc = this.getShortcut(); return `
+                <div class="cpanel-card-box">
+                  <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                    <i class="ri-shield-keyhole-line"></i> Atajo Secreto de Acceso al CPanel
+                  </h4>
+                  <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Define la combinación de teclas que abre el panel de administración. Solo el administrador debe conocer este atajo.
+                  </p>
+                  <div class="cpanel-grid-2" style="align-items: center;">
+                    <div class="form-group">
+                      <label class="form-label">Tecla Principal:</label>
+                      <input type="text" class="form-control" id="shortcut_key" maxlength="1" value="${sc.key}" placeholder="Ej: A" style="text-transform: uppercase; font-weight: bold; font-size: 1.2rem; text-align: center;">
+                      <small style="color: var(--text-secondary); margin-top: 0.3rem; display:block;">Solo una letra (A-Z) o número (0-9)</small>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Modificadores:</label>
+                      <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
+                          <input type="checkbox" id="shortcut_ctrl" ${sc.ctrl ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
+                          <span>Ctrl</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
+                          <input type="checkbox" id="shortcut_shift" ${sc.shift ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
+                          <span>Shift</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
+                          <input type="checkbox" id="shortcut_alt" ${sc.alt ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
+                          <span>Alt</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="shortcut_preview" style="margin-top: 1rem; padding: 0.8rem 1.2rem; background: var(--bg-tertiary); border-radius: 8px; font-family: monospace; font-size: 1rem; color: var(--primary); border: 1px solid var(--border-color);">
+                    <i class="ri-keyboard-line"></i> Atajo actual: <strong>${[sc.ctrl?'Ctrl':'', sc.shift?'Shift':'', sc.alt?'Alt':'', sc.key.toUpperCase()].filter(Boolean).join(' + ')}</strong>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="saveShortcutBtn" style="margin-top: 1.2rem;">
+                    <i class="ri-save-3-line"></i> Guardar Atajo de Acceso
+                  </button>
+                </div>
+                `; })()}
+              </div>
+
               <!-- BOTONERA DE ACCIÓN CPANEL -->
               <div class="cpanel-actions">
                 <button type="button" class="btn btn-secondary" onclick="adminManager.resetDefaultConfig()">
@@ -420,6 +491,38 @@ class AdminManager {
           reader.readAsDataURL(file);
         }
       });
+    });
+
+    // Shortcut live preview
+    const updatePreview = () => {
+      const key = (modal.querySelector('#shortcut_key')?.value || 'A').toUpperCase();
+      const ctrl = modal.querySelector('#shortcut_ctrl')?.checked;
+      const shift = modal.querySelector('#shortcut_shift')?.checked;
+      const alt = modal.querySelector('#shortcut_alt')?.checked;
+      const parts = [ctrl?'Ctrl':'', shift?'Shift':'', alt?'Alt':'', key].filter(Boolean);
+      const preview = modal.querySelector('#shortcut_preview');
+      if (preview) preview.innerHTML = `<i class="ri-keyboard-line"></i> Atajo actual: <strong>${parts.join(' + ')}</strong>`;
+    };
+    modal.querySelector('#shortcut_key')?.addEventListener('input', updatePreview);
+    modal.querySelector('#shortcut_ctrl')?.addEventListener('change', updatePreview);
+    modal.querySelector('#shortcut_shift')?.addEventListener('change', updatePreview);
+    modal.querySelector('#shortcut_alt')?.addEventListener('change', updatePreview);
+
+    // Save shortcut button
+    modal.querySelector('#saveShortcutBtn')?.addEventListener('click', () => {
+      const key = (modal.querySelector('#shortcut_key')?.value || 'A').toUpperCase().trim();
+      if (!key || key.length !== 1) {
+        if (window.showToast) window.showToast('Ingresa solo una letra o número para el atajo.', 'error');
+        return;
+      }
+      const shortcut = {
+        ctrl: modal.querySelector('#shortcut_ctrl')?.checked || false,
+        shift: modal.querySelector('#shortcut_shift')?.checked || false,
+        alt: modal.querySelector('#shortcut_alt')?.checked || false,
+        key
+      };
+      this.saveShortcut(shortcut);
+      if (window.showToast) window.showToast(`✅ Nuevo atajo guardado: ${[shortcut.ctrl?'Ctrl':'', shortcut.shift?'Shift':'', shortcut.alt?'Alt':'', shortcut.key].filter(Boolean).join(' + ')}`, 'success');
     });
 
     const form = document.getElementById('cpanelForm');

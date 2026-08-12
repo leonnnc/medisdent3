@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clínica Dental Medisdent - Odontología moderna, estética dental, ortodoncia invisible e implantes. Agende su cita médica en línea o por WhatsApp.">
+  <meta name="keywords" content="clinica dental, dentista, ortodoncia, implantes dentales, blanqueamiento dental, citas dentales, whatsapp">
+  <meta name="author" content="Medisdent Clínica Dental">
+  <title>Medisdent | Clínica Dental Moderna & Agendamiento de Citas</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Remixicon CDN Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR FLOTANTE -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">
+          <i class="ri-heart-pulse-line"></i>
+        </div>
+        Medisdent
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#equipo" class="nav-link">Especialistas</a>
+        <a href="#citas" class="nav-link">Agendar Cita</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Cambiar Tema Dark/Light" title="Modo Oscuro / Claro">
+          <i class="ri-moon-line"></i>
+        </button>
+
+        <button class="btn btn-secondary" id="cpanelNavBtn" style="padding: 0.6rem 1rem; font-size: 0.88rem;" title="CPanel de Administración">
+          <i class="ri-settings-4-line"></i> CPanel
+        </button>
+
+        <button class="btn btn-secondary" id="myAppointmentsBtn" style="padding: 0.6rem 1rem; font-size: 0.88rem;">
+          <i class="ri-calendar-check-line"></i> Mis Citas
+        </button>
+
+        <a href="#citas" class="btn btn-primary" style="display: none; @media(min-width: 992px){display: inline-flex;}">
+          Reservar Cita
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu Mobile">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO CAROUSEL SECTION -->
+  <section class="hero-section" id="inicio">
+    <div class="carousel-container">
+      <div class="carousel-track">
+        
+        <!-- Slide 1 -->
+        <div class="carousel-slide">
+          <img src="assets/images/hero_slide_1.jpg" alt="Instalaciones modernas Medisdent" class="slide-bg">
+          <div class="slide-overlay"></div>
+          <div class="container" style="position: relative; z-index: 5;">
+            <div class="slide-content">
+              <span class="slide-tag"><i class="ri-sparkles-line"></i> Odontología Digital 3D</span>
+              <h1 class="slide-title">Tu Sonrisa Perfecta Comienza Con <span>Expertos</span></h1>
+              <p class="slide-description">Tecnología de vanguardia, tratamientos sin dolor y atención personalizada de alto nivel para toda la familia.</p>
+              <div class="slide-buttons">
+                <a href="#citas" class="btn btn-primary"><i class="ri-calendar-event-line"></i> Agendar Cita Online</a>
+                <a href="#servicios" class="btn btn-secondary"><i class="ri-search-line"></i> Ver Tratamientos</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+          <img src="assets/images/hero_slide_2.jpg" alt="Paciente sonriendo feliz" class="slide-bg">
+          <div class="slide-overlay"></div>
+          <div class="container" style="position: relative; z-index: 5;">
+            <div class="slide-content">
+              <span class="slide-tag"><i class="ri-shield-star-line"></i> Ortodoncia & Estética</span>
+              <h1 class="slide-title">Diseño de Sonrisa <span>Sin Dolor</span></h1>
+              <p class="slide-description">Recupera la confianza y la estética dental con alineadores invisibles y blanqueamiento LED avanzado.</p>
+              <div class="slide-buttons">
+                <a href="https://wa.me/5215512345678?text=Hola%20Medisdent,%20quisiera%20informaci%C3%B3n%20sobre%20Dise%C3%B1o%20de%20Sonrisa" target="_blank" class="btn btn-whatsapp"><i class="ri-whatsapp-line"></i> Consulta por WhatsApp</a>
+                <a href="#equipo" class="btn btn-secondary"><i class="ri-team-line"></i> Conoce a los Doctores</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+          <img src="assets/images/hero_slide_1.jpg" alt="Equipamiento avanzado" class="slide-bg">
+          <div class="slide-overlay"></div>
+          <div class="container" style="position: relative; z-index: 5;">
+            <div class="slide-content">
+              <span class="slide-tag"><i class="ri-heart-pulse-line"></i> Urgencias 24/7</span>
+              <h1 class="slide-title">Atención Prioritaria <span>Garantizada</span></h1>
+              <p class="slide-description">Cuidamos tu salud bucal cuando más lo necesitas. Instalaciones esterilizadas y confort absoluto.</p>
+              <div class="slide-buttons">
+                <a href="#citas" class="btn btn-primary"><i class="ri-calendar-check-line"></i> Reservar Ahora</a>
+                <a href="#contacto" class="btn btn-secondary"><i class="ri-map-pin-line"></i> Ver Ubicación</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-btn prev" aria-label="Anterior"><i class="ri-arrow-left-s-line"></i></button>
+      <button class="carousel-btn next" aria-label="Siguiente"><i class="ri-arrow-right-s-line"></i></button>
+      <div class="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- BARRA DE ESTADÍSTICAS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="ri-user-smile-line"></i></div>
+          <div>
+            <div class="stat-number">+15,000</div>
+            <div class="stat-label">Pacientes Satisfechos</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="ri-nurse-line"></i></div>
+          <div>
+            <div class="stat-number">12</div>
+            <div class="stat-label">Especialistas Certificados</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="ri-award-line"></i></div>
+          <div>
+            <div class="stat-number">15 Años</div>
+            <div class="stat-label">De Experiencia Médica</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="ri-star-smile-line"></i></div>
+          <div>
+            <div class="stat-number">4.9 / 5.0</div>
+            <div class="stat-label">Calificación de Pacientes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS DE LA CLÍNICA (SIN PRECIOS) -->
+  <section class="services-section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge"><i class="ri-stethoscope-line"></i> Nuestros Tratamientos</span>
+        <h2 class="section-title">Servicios Dentales de <span>Excelencia</span></h2>
+        <p class="section-subtitle">Ofrecemos soluciones integrales con tecnología de última generación para cuidar la salud y estética de tu sonrisa.</p>
+      </div>
+
+      <!-- Pestañas de filtrado -->
+      <div class="services-tabs">
+        <button class="tab-btn active" data-category="all">Todos los Servicios</button>
+        <button class="tab-btn" data-category="general">General & Limpieza</button>
+        <button class="tab-btn" data-category="estetica">Estética & Blanqueamiento</button>
+        <button class="tab-btn" data-category="ortodoncia">Ortodoncia</button>
+        <button class="tab-btn" data-category="implantes">Implantes</button>
+        <button class="tab-btn" data-category="pediatria">Odontopediatría</button>
+      </div>
+
+      <!-- Grilla de Tarjetas de Servicios -->
+      <div class="services-grid">
+        <div class="service-card" data-category="general">
+          <div class="service-icon"><i class="ri-sparkles-line"></i></div>
+          <h3 class="service-title">Limpieza Dental Ultrasonido</h3>
+          <p class="service-desc">Eliminación completa de sarro, placa bacteriana y manchas superficiales mediante profilaxis ultrasonido sin molestias.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 45 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+
+        <div class="service-card" data-category="estetica">
+          <div class="service-icon"><i class="ri-sun-line"></i></div>
+          <h3 class="service-title">Blanqueamiento LED Avanzado</h3>
+          <p class="service-desc">Luce una sonrisa deslumbrante aclarando hasta 6 tonos en 1 sola sesión con gel activado por luz fría biocompatible.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 60 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+
+        <div class="service-card" data-category="ortodoncia">
+          <div class="service-icon"><i class="ri-shape-line"></i></div>
+          <h3 class="service-title">Alineadores Invisibles</h3>
+          <p class="service-desc">Ortodoncia transparente sin brákets metálicos. Cómodos, removibles e imperceptibles con escaneo digital 3D.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 60 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+
+        <div class="service-card" data-category="implantes">
+          <div class="service-icon"><i class="ri-shield-star-line"></i></div>
+          <h3 class="service-title">Implantes de Titanio</h3>
+          <p class="service-desc">Sustitución permanente y fija de piezas faltantes con raíces de titanio y coronas de porcelana estéticas de alta duración.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 90 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+
+        <div class="service-card" data-category="general">
+          <div class="service-icon"><i class="ri-pulse-line"></i></div>
+          <h3 class="service-title">Endodoncia Rotatoria</h3>
+          <p class="service-desc">Tratamiento de conductos radiculares de alta precisión para salvar dientes afectados con instrumentación indolora.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 60 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+
+        <div class="service-card" data-category="pediatria">
+          <div class="service-icon"><i class="ri-heart-pulse-line"></i></div>
+          <h3 class="service-title">Odontopediatría Integral</h3>
+          <p class="service-desc">Atención odontológica adaptada para niños en un ambiente lúdico, preventivo y amigable para evitar la ansiedad dental.</p>
+          <div class="service-meta">
+            <span class="service-badge"><i class="ri-time-line"></i> Duración: 45 min</span>
+            <span class="service-badge-subtle"><i class="ri-shield-check-line"></i> Evaluación Personal</span>
+          </div>
+          <a href="#citas" class="btn btn-secondary" style="width: 100%;"><i class="ri-calendar-event-line"></i> Reservar Servicio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF DE MÉDICOS ESPECIALISTAS -->
+  <section class="doctors-section" id="equipo">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge"><i class="ri-team-line"></i> Equipo Médico</span>
+        <h2 class="section-title">Conoce a Nuestros <span>Odontólogos</span></h2>
+        <p class="section-subtitle">Profesionales apasionados y certificados internacionalmente comprometidos con tu bienestar bucal.</p>
+      </div>
+
+      <div class="doctors-grid">
+        <!-- Doctor 1 -->
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="assets/images/doctor_1.jpg" alt="Dr. Alejandro Ramos">
+            <span class="doctor-badge">Ortodoncia</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Alejandro Ramos</h3>
+            <p class="doctor-spec">Especialista en Ortodoncia Digital</p>
+            <div class="doctor-meta">
+              <span><i class="ri-award-line"></i> 12 Años de Experiencia</span>
+              <span><i class="ri-time-line"></i> Lun - Vie (09:00 - 18:00)</span>
+            </div>
+            <div class="doctor-actions">
+              <button class="btn btn-secondary btn-view-doctor" data-doctor="doc-1">Perfil Bio</button>
+              <button class="btn btn-primary" onclick="bookWithDoctor('doc-1')">Agendar Cita</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="assets/images/doctor_2.jpg" alt="Dra. Elena Mendoza">
+            <span class="doctor-badge">Cirugía</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dra. Elena Mendoza</h3>
+            <p class="doctor-spec">Cirujana Implantóloga Oral</p>
+            <div class="doctor-meta">
+              <span><i class="ri-award-line"></i> 10 Años de Experiencia</span>
+              <span><i class="ri-time-line"></i> Mar - Sáb (10:00 - 19:00)</span>
+            </div>
+            <div class="doctor-actions">
+              <button class="btn btn-secondary btn-view-doctor" data-doctor="doc-2">Perfil Bio</button>
+              <button class="btn btn-primary" onclick="bookWithDoctor('doc-2')">Agendar Cita</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="assets/images/doctor_1.jpg" alt="Dr. Carlos Restrepo">
+            <span class="doctor-badge">Endodoncia</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Carlos Restrepo</h3>
+            <p class="doctor-spec">Especialista en Endodoncia</p>
+            <div class="doctor-meta">
+              <span><i class="ri-award-line"></i> 8 Años de Experiencia</span>
+              <span><i class="ri-time-line"></i> Lun - Sáb (08:00 - 16:00)</span>
+            </div>
+            <div class="doctor-actions">
+              <button class="btn btn-secondary btn-view-doctor" data-doctor="doc-3">Perfil Bio</button>
+              <button class="btn btn-primary" onclick="bookWithDoctor('doc-3')">Agendar Cita</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 4 -->
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="assets/images/doctor_2.jpg" alt="Dra. Lucía Morales">
+            <span class="doctor-badge">Pediatría</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dra. Lucía Morales</h3>
+            <p class="doctor-spec">Odontopediatra & Prevención</p>
+            <div class="doctor-meta">
+              <span><i class="ri-award-line"></i> 9 Años de Experiencia</span>
+              <span><i class="ri-time-line"></i> Mié - Dom (09:00 - 17:00)</span>
+            </div>
+            <div class="doctor-actions">
+              <button class="btn btn-secondary btn-view-doctor" data-doctor="doc-4">Perfil Bio</button>
+              <button class="btn btn-primary" onclick="bookWithDoctor('doc-4')">Agendar Cita</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SISTEMA INTERACTIVO DE CITAS (WIZARD SIN PRECIOS) -->
+  <section class="booking-section" id="citas">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge"><i class="ri-calendar-check-line"></i> Agendamiento Inteligente</span>
+        <h2 class="section-title">Reserva tu Cita Dental en <span>Minutos</span></h2>
+        <p class="section-subtitle">Selecciona tu tratamiento, elige tu odontólogo preferido y confirma tu horario al instante con integración WhatsApp.</p>
+      </div>
+
+      <div class="booking-wrapper">
+        <!-- Wizard de Formularios -->
+        <div class="booking-wizard">
+          <div class="wizard-steps">
+            <div class="step-indicator active">
+              <div class="step-number">1</div>
+              <span class="step-title">Tratamiento</span>
+            </div>
+            <div class="step-indicator">
+              <div class="step-number">2</div>
+              <span class="step-title">Especialista</span>
+            </div>
+            <div class="step-indicator">
+              <div class="step-number">3</div>
+              <span class="step-title">Fecha & Hora</span>
+            </div>
+            <div class="step-indicator">
+              <div class="step-number">4</div>
+              <span class="step-title">Tus Datos</span>
+            </div>
+          </div>
+
+          <!-- Formulario Paso 1: Servicios -->
+          <div class="form-step active" id="step1">
+            <h3 style="margin-bottom: 1.25rem;">Selecciona el Tratamiento Dental</h3>
+            <div class="options-grid" id="bookingServicesGrid"></div>
+          </div>
+
+          <!-- Formulario Paso 2: Odontólogos -->
+          <div class="form-step" id="step2">
+            <h3 style="margin-bottom: 1.25rem;">Selecciona tu Especialista</h3>
+            <div class="options-grid" id="bookingDoctorsGrid"></div>
+          </div>
+
+          <!-- Formulario Paso 3: Fecha & Hora -->
+          <div class="form-step" id="step3">
+            <h3 style="margin-bottom: 1.25rem;">Elige la Fecha y Hora Preferida</h3>
+            <div class="form-group">
+              <label for="bookingDate" class="form-label">Selecciona la Fecha:</label>
+              <input type="date" id="bookingDate" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Horarios Disponibles:</label>
+              <div class="slots-grid" id="bookingTimeSlots"></div>
+            </div>
+          </div>
+
+          <!-- Formulario Paso 4: Datos del Paciente -->
+          <div class="form-step" id="step4">
+            <h3 style="margin-bottom: 1.25rem;">Ingresa los Datos del Paciente</h3>
+            <div class="form-group">
+              <label for="patientName" class="form-label">Nombre Completo *</label>
+              <input type="text" id="patientName" class="form-control" placeholder="Ej: Maria Gonzalez">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="patientPhone" class="form-label">Teléfono / WhatsApp *</label>
+                <input type="tel" id="patientPhone" class="form-control" placeholder="Ej: +52 55 1234 5678">
+              </div>
+              <div class="form-group">
+                <label for="patientEmail" class="form-label">Correo Electrónico</label>
+                <input type="email" id="patientEmail" class="form-control" placeholder="Ej: paciente@email.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes" class="form-label">Comentarios o Molestia Dental (Opcional)</label>
+              <textarea id="notes" class="form-control" rows="3" placeholder="Describa brevemente si presenta dolor o sensibilidad..."></textarea>
+            </div>
+          </div>
+
+          <!-- Botones de Navegación del Wizard -->
+          <div style="display: flex; justify-content: space-between; margin-top: 2.5rem;">
+            <button type="button" class="btn btn-secondary" id="bookingPrevBtn" style="display: none;">
+              <i class="ri-arrow-left-line"></i> Anterior
+            </button>
+            <button type="button" class="btn btn-primary" id="bookingNextBtn">
+              Siguiente <i class="ri-arrow-right-line"></i>
+            </button>
+            <button type="button" class="btn btn-whatsapp" id="bookingSubmitBtn" style="display: none;">
+              <i class="ri-whatsapp-line"></i> Confirmar Cita por WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Lateral de Resumen en Vivo (Sin Precios) -->
+        <div class="booking-summary">
+          <div>
+            <div class="summary-header">
+              <h3><i class="ri-file-list-3-line" style="color: var(--primary);"></i> Resumen de Reserva</h3>
+            </div>
+            
+            <div class="summary-item">
+              <span>Tratamiento:</span>
+              <span id="summaryService">Limpieza Dental</span>
+            </div>
+            <div class="summary-item">
+              <span>Odontólogo:</span>
+              <span id="summaryDoctor">Dr. Alejandro Ramos</span>
+            </div>
+            <div class="summary-item">
+              <span>Fecha & Hora:</span>
+              <span id="summaryDateTime">Mañana @ 09:00 AM</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="summary-total">
+              <span>Evaluación:</span>
+              <span id="summaryPrice">Evaluación Personalizada</span>
+            </div>
+            <div class="summary-notice">
+              <i class="ri-shield-check-line" style="font-size: 1.2rem; color: var(--success); flex-shrink: 0;"></i>
+              <span>Atención médica personalizada y diagnostico en clínica sin costo de reserva.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN & CONTACTO CON MAPA DE FONDO -->
+  <section class="contact-section" id="contacto">
+    <div class="map-background">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661642847249!2d-99.1686936850934!3d19.427020586887555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sEl%20Angel%20de%20la%20Independencia!5e0!3m2!1ses!2smx!4v1689000000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy" title="Mapa Ubicación Clínica Dental Medisdent"></iframe>
+    </div>
+
+    <div class="container contact-overlay-container">
+      <div class="contact-card">
+        <span class="badge"><i class="ri-map-pin-line"></i> Ven a Visitarnos</span>
+        <h3>Contacto & Ubicación</h3>
+
+        <div class="contact-info-list">
+          <div class="info-item">
+            <i class="ri-map-pin-2-line"></i>
+            <div class="info-text">
+              <h4>Dirección de la Clínica</h4>
+              <p>Av. Paseo de la Reforma 222, Piso 4, Juárez, CDMX</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="ri-phone-line"></i>
+            <div class="info-text">
+              <h4>Teléfonos de Atención</h4>
+              <p>+52 (55) 5555-8888 • Urgencias: +52 (55) 9999-7777</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="ri-time-line"></i>
+            <div class="info-text">
+              <h4>Horarios de Consulta</h4>
+              <p>Lunes a Sábado: 08:00 AM - 08:00 PM | Domingos: 09:00 AM - 02:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="https://wa.me/5215512345678?text=Hola%20Medisdent,%20quisiera%20pedir%20informaci%C3%B3n" target="_blank" class="btn btn-whatsapp" style="flex: 1;">
+            <i class="ri-whatsapp-line"></i> WhatsApp Directo
+          </a>
+          <a href="tel:525555558888" class="btn btn-secondary">
+            <i class="ri-phone-fill"></i> Llamar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDGET FLOTANTE DE WHATSAPP -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-popup" id="waWidgetPopup">
+      <div class="wa-popup-header">
+        <div class="wa-avatar"><i class="ri-stethoscope-line"></i></div>
+        <div class="wa-status">
+          <h4>Recepción Medisdent</h4>
+          <p><i class="ri-checkbox-blank-circle-fill" style="color: #4ade80; font-size: 0.6rem;"></i> En línea ahora</p>
+        </div>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-message">
+          👋 ¡Hola! ¿En qué podemos ayudarte hoy? Elige una opción para chatear directamente:
+        </div>
+        <div class="wa-options">
+          <a href="https://wa.me/5215512345678?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20cita%20dental" target="_blank" class="wa-option-btn">
+            <span>📅 Agendar Cita</span> <i class="ri-arrow-right-s-line"></i>
+          </a>
+          <a href="https://wa.me/5215512345678?text=Tengo%20una%20urgencia%20dental%20y%20necesito%20atenci%C3%B3n" target="_blank" class="wa-option-btn">
+            <span>🚨 Urgencia Dental 24/7</span> <i class="ri-arrow-right-s-line"></i>
+          </a>
+          <a href="https://wa.me/5215512345678?text=Hola,%20quisiera%20consultar%20sobre%20tratamientos" target="_blank" class="wa-option-btn">
+            <span>💬 Consulta de Tratamientos</span> <i class="ri-arrow-right-s-line"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <button class="whatsapp-btn" id="waWidgetBtn" aria-label="Abrir Chat de WhatsApp">
+      <div class="whatsapp-pulse"></div>
+      <i class="ri-whatsapp-line"></i>
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#inicio" class="logo" style="margin-bottom: 1rem;">
+            <div class="logo-icon"><i class="ri-heart-pulse-line"></i></div>
+            Medisdent
+          </a>
+          <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">Excelencia odontológica, tecnología de punta y el mejor trato humano para devolverte la sonrisa que mereces.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tratamientos</h4>
+          <div class="footer-links">
+            <a href="#servicios">Limpieza Dental Ultrasonido</a>
+            <a href="#servicios">Blanqueamiento LED</a>
+            <a href="#servicios">Alineadores Invisibles</a>
+            <a href="#servicios">Implantes de Titanio</a>
+            <a href="#servicios">Odontopediatría</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Enlaces Rápidos</h4>
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Nuestros Servicios</a>
+            <a href="#equipo">Equipo Médico</a>
+            <a href="#citas">Sistema de Citas</a>
+            <a href="#contacto">Contacto & Mapa</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atención Telefónica</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="ri-phone-line" style="color: var(--primary);"></i> Central: (55) 5555-8888</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="ri-whatsapp-line" style="color: var(--whatsapp);"></i> WhatsApp: +52 1 55 1234 5678</p>
+          <p style="font-size: 0.9rem;"><i class="ri-mail-line" style="color: var(--primary);"></i> contacto@medisdent.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Clínica Dental Medisdent. Todos los derechos reservados.</p>
+        <button class="btn btn-secondary" id="cpanelFooterBtn" style="padding: 0.4rem 1rem; font-size: 0.8rem;">
+          <i class="ri-settings-4-line"></i> Acceso CPanel de Administración
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/admin.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

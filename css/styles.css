@@ -262,6 +262,13 @@ button, input, select, textarea {
   box-shadow: var(--shadow-glow);
 }
 
+.logo-custom-img {
+  max-width: 42px;
+  max-height: 42px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
 .logo span {
   color: var(--primary);
 }

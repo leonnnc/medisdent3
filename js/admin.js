@@ -5,6 +5,9 @@
 const DEFAULT_CONFIG = {
   clinic: {
     name: "Medisdent",
+    logoType: "icon",
+    logoIcon: "ri-heart-pulse-line",
+    logoImage: "",
     whatsapp: "5215512345678",
     phone: "(55) 5555-8888",
     emergencyPhone: "(55) 9999-7777",
@@ -96,49 +99,37 @@ class AdminManager {
     });
   }
 
-  getShortcut() {
-    const saved = localStorage.getItem('medisdent_shortcut');
-    if (saved) {
-      try { return JSON.parse(saved); } catch(e) {}
-    }
-    return { ctrl: true, shift: true, key: 'A' };
-  }
-
-  saveShortcut(shortcut) {
-    localStorage.setItem('medisdent_shortcut', JSON.stringify(shortcut));
-    this.rebindShortcut(shortcut);
-  }
-
-  rebindShortcut(shortcut) {
-    if (this._shortcutHandler) {
-      document.removeEventListener('keydown', this._shortcutHandler);
-    }
-    this._shortcutHandler = (e) => {
-      const keyMatch = e.key.toUpperCase() === shortcut.key.toUpperCase();
-      const ctrlMatch = shortcut.ctrl ? e.ctrlKey : !e.ctrlKey;
-      const shiftMatch = shortcut.shift ? e.shiftKey : !e.shiftKey;
-      const altMatch = shortcut.alt ? e.altKey : !e.altKey;
-      if (keyMatch && ctrlMatch && shiftMatch && altMatch) {
+  bindAdminButtons() {
+    // CPanel is hidden from public. Access via secret keyboard shortcut: Ctrl+Shift+A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
         e.preventDefault();
         this.openCPanelModal();
       }
-    };
-    document.addEventListener('keydown', this._shortcutHandler);
-  }
-
-  bindAdminButtons() {
-    // CPanel is hidden from public. Access via secret keyboard shortcut (configurable in CPanel).
-    const shortcut = this.getShortcut();
-    this.rebindShortcut(shortcut);
+    });
   }
 
   applyConfigToDOM() {
     const c = this.config;
 
     // 1. Datos de Clínica (WhatsApp Links, Télefonos, Dirección)
+    // Logo: support icon or custom image
     document.querySelectorAll('.logo').forEach(logo => {
-      logo.innerHTML = `<div class="logo-icon"><i class="ri-heart-pulse-line"></i></div>${c.clinic.name}`;
+      let logoHtml = '';
+      if (c.clinic.logoType === 'image' && c.clinic.logoImage) {
+        logoHtml = `<img src="${c.clinic.logoImage}" alt="${c.clinic.name}" class="logo-custom-img">`;
+      } else {
+        logoHtml = `<div class="logo-icon"><i class="${c.clinic.logoIcon || 'ri-heart-pulse-line'}"></i></div>`;
+      }
+      logo.innerHTML = logoHtml + c.clinic.name;
     });
+
+    // Favicon: update if custom logo image
+    if (c.clinic.logoType === 'image' && c.clinic.logoImage) {
+      let favicon = document.querySelector('link[rel="icon"]');
+      if (!favicon) { favicon = document.createElement('link'); favicon.rel = 'icon'; document.head.appendChild(favicon); }
+      favicon.href = c.clinic.logoImage;
+    }
 
     const waLinks = document.querySelectorAll('a[href*="wa.me"]');
     waLinks.forEach(link => {
@@ -239,11 +230,11 @@ class AdminManager {
 
             <div class="cpanel-tabs">
               <button class="cpanel-tab active" data-tab="tab-clinica"><i class="ri-hospital-line"></i> Datos Clínica</button>
+              <button class="cpanel-tab" data-tab="tab-marca"><i class="ri-palette-line"></i> Marca & Logo</button>
               <button class="cpanel-tab" data-tab="tab-fotos"><i class="ri-image-edit-line"></i> Gestor de Fotos</button>
               <button class="cpanel-tab" data-tab="tab-carrusel"><i class="ri-slideshow-3-line"></i> Carrusel Hero</button>
               <button class="cpanel-tab" data-tab="tab-servicios"><i class="ri-stethoscope-line"></i> Servicios</button>
               <button class="cpanel-tab" data-tab="tab-doctores"><i class="ri-team-line"></i> Médicos Staff</button>
-              <button class="cpanel-tab" data-tab="tab-acceso"><i class="ri-lock-password-line"></i> Acceso Admin</button>
             </div>
 
             <form id="cpanelForm" class="cpanel-form-container">
@@ -279,7 +270,65 @@ class AdminManager {
                 </div>
               </div>
 
-              <!-- TAB 2: GESTOR DE FOTOS E IMÁGENES -->
+              <!-- TAB 2: MARCA & LOGO -->
+              <div class="cpanel-tab-content" id="tab-marca">
+                <div class="cpanel-card-box">
+                  <h4 style="color: var(--primary); margin-bottom: 1rem;"><i class="ri-palette-line"></i> Identidad Visual de la Clínica</h4>
+                  <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">Configura el nombre, icono o imagen del logo que aparece en el navbar y el footer de la web.</p>
+
+                  <div class="form-group">
+                    <label class="form-label">Nombre de la Clínica (texto del logo):</label>
+                    <input type="text" class="form-control" id="brand_name" value="${c.clinic.name}" style="font-size: 1.1rem; font-weight: bold;">
+                  </div>
+
+                  <div class="form-group" style="margin-top: 1.2rem;">
+                    <label class="form-label">Tipo de Logo:</label>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.6rem 1rem; border-radius: 8px; border: 2px solid ${c.clinic.logoType === 'icon' ? 'var(--primary)' : 'var(--border-color)'}; background: ${c.clinic.logoType === 'icon' ? 'var(--primary-alpha)' : 'transparent'}; color: var(--text-primary); transition: all 0.3s;">
+                        <input type="radio" name="logo_type" value="icon" ${c.clinic.logoType === 'icon' ? 'checked' : ''} style="accent-color: var(--primary);">
+                        <i class="ri-remixicon-line"></i> Icono (Remix Icon)
+                      </label>
+                      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.6rem 1rem; border-radius: 8px; border: 2px solid ${c.clinic.logoType === 'image' ? 'var(--primary)' : 'var(--border-color)'}; background: ${c.clinic.logoType === 'image' ? 'var(--primary-alpha)' : 'transparent'}; color: var(--text-primary); transition: all 0.3s;">
+                        <input type="radio" name="logo_type" value="image" ${c.clinic.logoType === 'image' ? 'checked' : ''} style="accent-color: var(--primary);">
+                        <i class="ri-image-line"></i> Imagen Personalizada
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- OPCION ICONO -->
+                  <div id="logo_icon_section" style="margin-top: 1.2rem; display: ${c.clinic.logoType === 'icon' ? 'block' : 'none'};">
+                    <div class="form-group">
+                      <label class="form-label">Clase del Icono (Remix Icon):</label>
+                      <input type="text" class="form-control" id="brand_icon" value="${c.clinic.logoIcon || 'ri-heart-pulse-line'}" placeholder="ej: ri-heart-pulse-line">
+                      <small style="color: var(--text-secondary); margin-top: 0.4rem; display: block;">Consulta iconos en <a href="https://remixicon.com" target="_blank" style="color: var(--primary);">remixicon.com</a>. Ejemplo: ri-tooth-line, ri-heart-pulse-line, ri-stethoscope-line</small>
+                    </div>
+                    <div style="margin-top: 0.8rem; padding: 1rem; background: var(--bg-tertiary); border-radius: 10px; display: flex; align-items: center; gap: 1rem; border: 1px solid var(--border-color);">
+                      <div class="logo-icon" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;"><i id="icon_live_preview" class="${c.clinic.logoIcon || 'ri-heart-pulse-line'}"></i></div>
+                      <span style="font-weight: 700; font-size: 1.2rem; color: var(--text-primary);" id="name_live_preview">${c.clinic.name}</span>
+                    </div>
+                  </div>
+
+                  <!-- OPCION IMAGEN -->
+                  <div id="logo_image_section" style="margin-top: 1.2rem; display: ${c.clinic.logoType === 'image' ? 'block' : 'none'};">
+                    <div class="form-group">
+                      <label class="form-label">URL de la Imagen del Logo:</label>
+                      <input type="text" class="form-control" id="brand_logo_url" value="${c.clinic.logoImage || ''}" placeholder="https://... o subir archivo">
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                      <label class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer;">
+                        <i class="ri-upload-2-line"></i> Subir Imagen del Logo
+                        <input type="file" accept="image/*" id="brand_logo_upload" style="display:none;">
+                      </label>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-tertiary); border-radius: 10px; display: flex; align-items: center; gap: 1rem; border: 1px solid var(--border-color);">
+                      <img id="logo_img_preview" src="${c.clinic.logoImage || ''}" alt="Logo Preview" style="width: 45px; height: 45px; border-radius: 10px; object-fit: contain; background: var(--bg-secondary); ${c.clinic.logoImage ? '' : 'display:none;'}">
+                      <span style="font-weight: 700; font-size: 1.2rem; color: var(--text-primary);" id="name_live_preview_img">${c.clinic.name}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: GESTOR DE FOTOS E IMÁGENES -->
               <div class="cpanel-tab-content" id="tab-fotos">
                 <h4 class="cpanel-section-title"><i class="ri-image-line"></i> Cambiar Fotos del Carrusel Principal</h4>
                 ${c.hero.map((slide, idx) => `
@@ -387,49 +436,7 @@ class AdminManager {
                 `).join('')}
               </div>
 
-              <!-- TAB 6: ACCESO ADMIN - ATAJO DE TECLADO -->
-              <div class="cpanel-tab-content" id="tab-acceso">
-                ${(() => { const sc = this.getShortcut(); return `
-                <div class="cpanel-card-box">
-                  <h4 style="color: var(--primary); margin-bottom: 1rem;">
-                    <i class="ri-shield-keyhole-line"></i> Atajo Secreto de Acceso al CPanel
-                  </h4>
-                  <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
-                    Define la combinación de teclas que abre el panel de administración. Solo el administrador debe conocer este atajo.
-                  </p>
-                  <div class="cpanel-grid-2" style="align-items: center;">
-                    <div class="form-group">
-                      <label class="form-label">Tecla Principal:</label>
-                      <input type="text" class="form-control" id="shortcut_key" maxlength="1" value="${sc.key}" placeholder="Ej: A" style="text-transform: uppercase; font-weight: bold; font-size: 1.2rem; text-align: center;">
-                      <small style="color: var(--text-secondary); margin-top: 0.3rem; display:block;">Solo una letra (A-Z) o número (0-9)</small>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Modificadores:</label>
-                      <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem;">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
-                          <input type="checkbox" id="shortcut_ctrl" ${sc.ctrl ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
-                          <span>Ctrl</span>
-                        </label>
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
-                          <input type="checkbox" id="shortcut_shift" ${sc.shift ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
-                          <span>Shift</span>
-                        </label>
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
-                          <input type="checkbox" id="shortcut_alt" ${sc.alt ? 'checked' : ''} style="width: 1rem; height: 1rem; accent-color: var(--primary);">
-                          <span>Alt</span>
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                  <div id="shortcut_preview" style="margin-top: 1rem; padding: 0.8rem 1.2rem; background: var(--bg-tertiary); border-radius: 8px; font-family: monospace; font-size: 1rem; color: var(--primary); border: 1px solid var(--border-color);">
-                    <i class="ri-keyboard-line"></i> Atajo actual: <strong>${[sc.ctrl?'Ctrl':'', sc.shift?'Shift':'', sc.alt?'Alt':'', sc.key.toUpperCase()].filter(Boolean).join(' + ')}</strong>
-                  </div>
-                  <button type="button" class="btn btn-primary" id="saveShortcutBtn" style="margin-top: 1.2rem;">
-                    <i class="ri-save-3-line"></i> Guardar Atajo de Acceso
-                  </button>
-                </div>
-                `; })()}
-              </div>
+
 
               <!-- BOTONERA DE ACCIÓN CPANEL -->
               <div class="cpanel-actions">
@@ -493,37 +500,69 @@ class AdminManager {
       });
     });
 
-    // Shortcut live preview
-    const updatePreview = () => {
-      const key = (modal.querySelector('#shortcut_key')?.value || 'A').toUpperCase();
-      const ctrl = modal.querySelector('#shortcut_ctrl')?.checked;
-      const shift = modal.querySelector('#shortcut_shift')?.checked;
-      const alt = modal.querySelector('#shortcut_alt')?.checked;
-      const parts = [ctrl?'Ctrl':'', shift?'Shift':'', alt?'Alt':'', key].filter(Boolean);
-      const preview = modal.querySelector('#shortcut_preview');
-      if (preview) preview.innerHTML = `<i class="ri-keyboard-line"></i> Atajo actual: <strong>${parts.join(' + ')}</strong>`;
-    };
-    modal.querySelector('#shortcut_key')?.addEventListener('input', updatePreview);
-    modal.querySelector('#shortcut_ctrl')?.addEventListener('change', updatePreview);
-    modal.querySelector('#shortcut_shift')?.addEventListener('change', updatePreview);
-    modal.querySelector('#shortcut_alt')?.addEventListener('change', updatePreview);
-
-    // Save shortcut button
-    modal.querySelector('#saveShortcutBtn')?.addEventListener('click', () => {
-      const key = (modal.querySelector('#shortcut_key')?.value || 'A').toUpperCase().trim();
-      if (!key || key.length !== 1) {
-        if (window.showToast) window.showToast('Ingresa solo una letra o número para el atajo.', 'error');
-        return;
-      }
-      const shortcut = {
-        ctrl: modal.querySelector('#shortcut_ctrl')?.checked || false,
-        shift: modal.querySelector('#shortcut_shift')?.checked || false,
-        alt: modal.querySelector('#shortcut_alt')?.checked || false,
-        key
-      };
-      this.saveShortcut(shortcut);
-      if (window.showToast) window.showToast(`✅ Nuevo atajo guardado: ${[shortcut.ctrl?'Ctrl':'', shortcut.shift?'Shift':'', shortcut.alt?'Alt':'', shortcut.key].filter(Boolean).join(' + ')}`, 'success');
+    // ========== MARCA & LOGO EVENTS ==========
+    // Toggle icon/image sections
+    modal.querySelectorAll('input[name="logo_type"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const iconSec = modal.querySelector('#logo_icon_section');
+        const imgSec = modal.querySelector('#logo_image_section');
+        if (e.target.value === 'icon') {
+          if (iconSec) iconSec.style.display = 'block';
+          if (imgSec) imgSec.style.display = 'none';
+        } else {
+          if (iconSec) iconSec.style.display = 'none';
+          if (imgSec) imgSec.style.display = 'block';
+        }
+        // Update radio label styles
+        modal.querySelectorAll('input[name="logo_type"]').forEach(r => {
+          const label = r.closest('label');
+          if (r.checked) {
+            label.style.borderColor = 'var(--primary)';
+            label.style.background = 'var(--primary-alpha)';
+          } else {
+            label.style.borderColor = 'var(--border-color)';
+            label.style.background = 'transparent';
+          }
+        });
+      });
     });
+
+    // Live preview for icon
+    const iconInput = modal.querySelector('#brand_icon');
+    const nameInput = modal.querySelector('#brand_name');
+    if (iconInput) {
+      iconInput.addEventListener('input', () => {
+        const preview = modal.querySelector('#icon_live_preview');
+        if (preview) preview.className = iconInput.value || 'ri-heart-pulse-line';
+      });
+    }
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        const p1 = modal.querySelector('#name_live_preview');
+        const p2 = modal.querySelector('#name_live_preview_img');
+        if (p1) p1.textContent = nameInput.value;
+        if (p2) p2.textContent = nameInput.value;
+      });
+    }
+
+    // Logo image file upload
+    const logoUpload = modal.querySelector('#brand_logo_upload');
+    if (logoUpload) {
+      logoUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            const urlInput = modal.querySelector('#brand_logo_url');
+            const imgPreview = modal.querySelector('#logo_img_preview');
+            if (urlInput) urlInput.value = dataUrl;
+            if (imgPreview) { imgPreview.src = dataUrl; imgPreview.style.display = 'block'; }
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
 
     const form = document.getElementById('cpanelForm');
     form.addEventListener('submit', (e) => {
@@ -537,6 +576,16 @@ class AdminManager {
       newConfig.clinic.emergencyPhone = form.elements['clinic_emergency'].value.trim();
       newConfig.clinic.address = form.elements['clinic_address'].value.trim();
       newConfig.clinic.hours = form.elements['clinic_hours'].value.trim();
+
+      // Save Logo/Brand config
+      const brandName = modal.querySelector('#brand_name');
+      if (brandName) newConfig.clinic.name = brandName.value.trim();
+      const logoType = modal.querySelector('input[name="logo_type"]:checked');
+      if (logoType) newConfig.clinic.logoType = logoType.value;
+      const brandIcon = modal.querySelector('#brand_icon');
+      if (brandIcon) newConfig.clinic.logoIcon = brandIcon.value.trim();
+      const brandLogoUrl = modal.querySelector('#brand_logo_url');
+      if (brandLogoUrl) newConfig.clinic.logoImage = brandLogoUrl.value.trim();
 
       modal.querySelectorAll('.cpanel-hero-img').forEach(input => {
         const idx = input.getAttribute('data-idx');
